@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Game Shop - Nekomi ౨ৎ</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.png">
+
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+    <img src="logo1.png" alt="CuteSite Logo" class="site-logo">
+</div>
+
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop</a>
+        <a href="help.html">Help & Support</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <div class="cart-wrapper">
+        <div class="cart-link" onclick="toggleMiniCart()">🛒 <span id="cartCount">0</span></div>
+
+        <div class="mini-cart" id="miniCart">
+            <div id="miniCartItems"></div>
+            <div class="mini-cart-total">
+                Total: ₱<span id="miniCartTotal">0</span>
+            </div>
+            <button class="mini-btn" onclick="goCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <a href="login.html" class="login-btn">Login</a>
+</header>
+
+<div class="shop-layout">
+
+    <!-- LEFT BANNER -->
+    <div class="side-banner left">
+        <img src="left.jpg" alt="Gaming collage left">
+    </div>
+
+    <!-- CENTER SHOP -->
+    <div class="shop-center">
+        <h1 class="shop-title">GAME SHOP</h1>
+
+        <div class="shop-rows">
+
+            <div class="game-row">
+                <div class="game-card"><img src="Honor-of-Kings-Tile.png.jpg" alt="Honor of Kings" onclick="openPopup(this)"><div class="game-name">Honor of Kings</div></div>
+                <div class="game-card"><img src="tft.jpg.jpg" alt="Teamfight Tactics" onclick="openPopup(this)"><div class="game-name">Teamfight Tactics</div></div>
+                <div class="game-card"><img src="zenless.png.jpg" alt="Zenless Zone Zero" onclick="openPopup(this)"><div class="game-name">Zenless Zone Zero</div></div>
+                <div class="game-card"><img src="Tower-of-Fantasy.png.jpg" alt="Tower of Fantasy" onclick="openPopup(this)"><div class="game-name">Tower of Fantasy</div></div>
+            </div>
+
+            <div class="game-row">
+                <div class="game-card"><img src="Dragon-raja.png.jpg" alt="Dragon Raja" onclick="openPopup(this)"><div class="game-name">Dragon Raja</div></div>
+                <div class="game-card"><img src="Valorant.jpg.jpg" alt="Valorant" onclick="openPopup(this)"><div class="game-name">Valorant</div></div>
+                <div class="game-card"><img src="Ml.jpg.jpg" alt="Mobile Legends" onclick="openPopup(this)"><div class="game-name">Mobile Legends</div></div>
+                <div class="game-card"><img src="hsr.jpg.jpg" alt="Honkai Star Rail" onclick="openPopup(this)"><div class="game-name">Honkai Star Rail</div></div>
+            </div>
+
+            <div class="game-row">
+                <div class="game-card"><img src="LOL.jpg.jpg" alt="League of Legends" onclick="openPopup(this)"><div class="game-name">League of Legends</div></div>
+                <div class="game-card"><img src="codmobile_tile.jpg" alt="Call of Duty Mobile" onclick="openPopup(this)"><div class="game-name">Call of Duty Mobile</div></div>
+                <div class="game-card"><img src="genshin.jpg.jpg" alt="Genshin Impact" onclick="openPopup(this)"><div class="game-name">Genshin Impact</div></div>
+                <div class="game-card"><img src="Crossfire.jpg.jpg" alt="Crossfire" onclick="openPopup(this)"><div class="game-name">Crossfire</div></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RIGHT BANNER -->
+    <div class="side-banner right">
+        <img src="right.jpg" alt="Gaming collage right">
+    </div>
+
+</div>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay">
+    <div class="popup">
+        <img id="popupImage">
+        <h2 id="gameTitle"></h2>
+
+        <div class="price-list">
+            <ul id="gamePrices"></ul>
+        </div>
+
+        <div class="buy-row">
+            <div class="qty-control">
+                <button onclick="changeQty(-1)">−</button>
+                <span id="qty">1</span>
+                <button onclick="changeQty(1)">+</button>
+            </div>
+            <div class="total-price">
+                Total: ₱<span id="totalPrice">0</span>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <button class="add-cart-btn white" onclick="addToCart()">Add to Cart</button>
+            <button class="add-cart-btn" onclick="goCheckout()">Checkout</button>
+        </div>
+
+        <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

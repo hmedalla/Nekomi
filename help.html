@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Help & Support - Nekomi ౨ৎ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo.png">
+
+
+<style>
+
+
+.help-container {
+    background: #fff0f6;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 25px 40px rgba(0,0,0,0.1);
+}
+
+.help-title {
+    font-size: 36px;
+    color: #ff5fa2;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.help-search {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: #ffe6ef;
+    font-size: 16px;
+}
+
+.help-topics {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.help-topic {
+    background: white;
+    padding: 15px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-weight: 600;
+}
+
+.help-topic:hover {
+    background: #ffd0e3;
+}
+
+.help-content {
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    min-height: 100px;
+}
+
+
+</style>
+</head>
+
+<body class="help-page">
+
+    <header class="navbar">
+    <div class="logo">
+    <img src="logo1.png" alt="CuteSite Logo" class="site-logo">
+</div>
+
+
+   <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="help.html" class="active">Help & Support</a>
+    <a href="contact.html">Contact Us</a>
+</nav>
+
+
+    <div class="nav-right">
+        <a href="login.html" class="login-btn">Login</a>
+    </div>
+</header>
+
+<div class="help-container">
+    <div class="help-title">Help & Support</div>
+
+    <input type="text" id="searchInput" class="help-search" placeholder="Search for help...">
+
+    <div class="help-topics">
+        <div class="help-topic" data-title="How to buy game credits">How to buy game credits</div>
+        <div class="help-topic" data-title="Payment methods">Payment methods</div>
+        <div class="help-topic" data-title="Top up not received">Top up not received</div>
+        <div class="help-topic" data-title="Refunds">Refunds</div>
+        <div class="help-topic" data-title="Account issues">Account issues</div>
+        <div class="help-topic" data-title="Contact support">Contact support</div>
+    </div>
+
+    <div class="help-content" id="helpContent">
+        <p>Select a topic or search above to get help.</p>
+    </div>
+</div>
+
+<script>
+const topics = {
+    "How to buy game credits": "Choose a game, select a package, add to cart, then checkout. Enter your in-game name and complete payment.",
+    "Payment methods": "We accept GCash, PayMaya, Credit Card, and Debit Card.",
+    "Top up not received": "Most top-ups arrive within 5 minutes. If it does not arrive, contact support with your Order ID.",
+    "Refunds": "Digital goods are final. Refunds are only given if the top-up fails.",
+    "Account issues": "Make sure your in-game name is correct before checkout.",
+    "Contact support": "You can contact us through the Contact Us page for 24/7 support."
+};
+
+const searchInput = document.getElementById("searchInput");
+const topicElements = document.querySelectorAll(".help-topic");
+const contentBox = document.getElementById("helpContent");
+
+topicElements.forEach(topic => {
+    topic.addEventListener("click", () => {
+        const title = topic.dataset.title;
+        contentBox.innerHTML = `<h3>${title}</h3><p>${topics[title]}</p>`;
+    });
+});
+
+searchInput.addEventListener("input", () => {
+    const q = searchInput.value.toLowerCase();
+    topicElements.forEach(topic => {
+        const title = topic.textContent.toLowerCase();
+        topic.style.display = title.includes(q) ? "block" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
